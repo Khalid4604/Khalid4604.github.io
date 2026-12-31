@@ -1,16 +1,38 @@
+const translations = {
+  en: {
+    navAbout:'About',navToolkit:'Toolkit',navWork:'Selected work',github:'GitHub',eyebrow:'COMPUTER SCIENCE · SAUDI ARABIA',heroTitle:'Building useful<br>things with <span class="gradient-text">curiosity.</span>',heroLead:'I’m Khalid Al-Faifi <span class="arabic" lang="ar" dir="rtl">خالد عبدالله سلمان الفيفي</span> — a Computer Science student and software developer interested in automation, thoughtful tools, and the details that make software work.',explore:'Explore my work',visitGithub:'Visit GitHub',university:'Fahad Bin Sultan University',learning:'Always learning',openTo:'OPEN TO WHAT’S NEXT',visualCaption:'MAKING IDEAS USEFUL',sectionAbout:'ABOUT',aboutTitle:'Curious by nature.<br><span class="muted">Practical by design.</span>',aboutP1:'I’m studying Computer Science at Fahad Bin Sultan University and building my skills through hands-on software projects. I enjoy finding the right tool for a problem, learning how systems fit together, and turning ideas into dependable experiences.',aboutP2:'My interests span scripting and browser automation to web development, APIs, and cloud tooling. I value clear thinking, steady iteration, and software that makes someone’s day a little easier.',studying:'STUDYING',degree:'Computer Science',sectionToolkit:'TOOLKIT',toolsTitle:'Tools I reach for.',toolsSubtitle:'A growing set of languages and technologies<br>for building and automating.',toolLang:'01 — LANGUAGES',coreLanguages:'Core languages',coreDesc:'Writing, learning, and connecting the pieces.',toolAuto:'02 — AUTOMATION',automation:'Automation & scraping',autoDesc:'Making repetitive browser and data tasks flow.',toolWeb:'03 — WEB & SYSTEMS',webSystems:'Web & infrastructure',webDesc:'Connecting services and exploring the edge.',webDev:'Web development',sectionWork:'SELECTED WORK',workTitle:'Built to solve.',workSubtitle:'A few projects from my GitHub.<br>Take a closer look at the code.',project1:'A project related to watching Moodle activity at FBSU.',project2:'A university portal monitor project for tracking registration and grades.',project3:'A university-focused web project from my GitHub portfolio.',monitoring:'MONITORING',portal:'Portal',monitoringTag:'Monitoring',webTool:'WEB TOOL',webTag:'Web',webProject:'WEB PROJECT',moreWork:'More experiments and code on GitHub',browse:'Browse repositories',sectionNext:'NEXT',connect:'LET’S CONNECT',contactTitle:'Good things start<br>with a <span class="gradient-text">conversation.</span>',contactDesc:'Have a project, an idea, or just want to talk tech? Find me on GitHub.',sayHello:'Say hello on GitHub',contactNote:'Curiosity → code<br>Code → something useful',footerNote:'Designed with intention. Built with curiosity.',top:'BACK TO TOP ↑'
+  },
+  ar: {
+    navAbout:'نبذة عني',navToolkit:'مهاراتي',navWork:'أعمال مختارة',github:'GitHub',eyebrow:'علوم الحاسب · المملكة العربية السعودية',heroTitle:'أبني أشياء مفيدة<br><span class="gradient-text">بدافع الفضول.</span>',heroLead:'أنا خالد عبدالله سلمان الفيفي، طالب علوم حاسب ومطوّر برمجيات، أهتم بالأتمتة والأدوات المدروسة والتفاصيل التي تجعل البرمجيات تعمل بكفاءة.',explore:'استكشف أعمالي',visitGithub:'زيارة GitHub',university:'جامعة فهد بن سلطان',learning:'أتعلم باستمرار',openTo:'أتطلع إلى فرص جديدة',visualCaption:'أحوّل الأفكار إلى أدوات مفيدة',sectionAbout:'نبذة عني',aboutTitle:'فضولي بطبيعتي.<br><span class="muted">عملي في تصميمي.</span>',aboutP1:'أدرس علوم الحاسب في جامعة فهد بن سلطان وأطوّر مهاراتي من خلال مشاريع برمجية عملية. أستمتع باختيار الأداة المناسبة لكل مشكلة، وفهم ترابط الأنظمة، وتحويل الأفكار إلى تجارب موثوقة.',aboutP2:'تمتد اهتماماتي من البرمجة النصية وأتمتة المتصفحات إلى تطوير الويب وواجهات API وأدوات السحابة. أقدّر التفكير الواضح والتطوير المتدرج والبرمجيات التي تجعل يوم المستخدم أسهل.',studying:'التخصص الدراسي',degree:'علوم الحاسب',sectionToolkit:'المهارات والأدوات',toolsTitle:'أدوات أستخدمها.',toolsSubtitle:'مجموعة متنامية من اللغات والتقنيات<br>للبناء والأتمتة.',toolLang:'01 — لغات البرمجة',coreLanguages:'لغات أساسية',coreDesc:'أكتب بها وأتعلمها وأربط مكوّناتها.',toolAuto:'02 — الأتمتة',automation:'الأتمتة واستخراج البيانات',autoDesc:'لإنجاز مهام المتصفح والبيانات المتكررة بسلاسة.',toolWeb:'03 — الويب والأنظمة',webSystems:'الويب والبنية التحتية',webDesc:'لربط الخدمات واستكشاف تقنيات الحوسبة الطرفية.',webDev:'تطوير الويب',sectionWork:'أعمال مختارة',workTitle:'مشاريع لحل المشكلات.',workSubtitle:'بعض مشاريعي على GitHub.<br>اكتشف الشيفرة عن قرب.',project1:'مشروع لمتابعة النشاط على منصة مودل في جامعة فهد بن سلطان.',project2:'أداة لمراقبة بوابة الجامعة ومتابعة التسجيل والدرجات.',project3:'مشروع ويب مرتبط بالجامعة ضمن أعمالي على GitHub.',monitoring:'مراقبة',portal:'بوابة',monitoringTag:'متابعة',webTool:'أداة ويب',webTag:'ويب',webProject:'مشروع ويب',moreWork:'المزيد من التجارب والشيفرات على GitHub',browse:'تصفّح المستودعات',sectionNext:'لنتواصل',connect:'يسعدني التواصل',contactTitle:'كل فكرة جميلة تبدأ<br><span class="gradient-text">بحوار.</span>',contactDesc:'هل لديك مشروع أو فكرة، أو ترغب في حديث تقني؟ تجدني على GitHub.',sayHello:'تواصل معي على GitHub',contactNote:'الفضول ← شيفرة<br>الشيفرة ← فائدة حقيقية',footerNote:'تصميم بعناية، وبناء بدافع الفضول.',top:'العودة للأعلى ↑'
+  }
+};
+const langButton = document.querySelector('.lang-toggle');
+function setLanguage(lang) {
+  const dict = translations[lang] || translations.en;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = lang === 'ar' ? 'خالد الفيفي — مطوّر برمجيات' : 'Khalid Al-Faifi — Software Developer';
+  document.querySelectorAll('[data-i18n]').forEach(el => { const value = dict[el.dataset.i18n]; if (value !== undefined) el.textContent = value; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { const value = dict[el.dataset.i18nHtml]; if (value !== undefined) el.innerHTML = value; });
+  langButton.innerHTML = lang === 'ar' ? 'English <span>↗</span>' : 'العربية <span>↗</span>';
+  langButton.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+  localStorage.setItem('khalid-portfolio-lang', lang);
+}
+langButton.addEventListener('click', () => setLanguage(document.documentElement.lang === 'en' ? 'ar' : 'en'));
+const savedLang = localStorage.getItem('khalid-portfolio-lang');
+if (savedLang && translations[savedLang]) setLanguage(savedLang);
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 if (toggle && nav) {
-  toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    toggle.textContent = open ? '×' : '☰';
-  });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open navigation');
-    toggle.textContent = '☰';
-  }));
+  toggle.addEventListener('click', () => { const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); toggle.textContent = open ? '×' : '☰'; });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open navigation'); toggle.textContent = '☰'; }));
 }
+const revealTargets = document.querySelectorAll('.section-label,.about-grid h2,.about-copy p,.education,.tool-card,.project,.contact-content');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('revealed'); observer.unobserve(entry.target); } }), { threshold: 0.12 });
+  revealTargets.forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+}
+document.querySelectorAll('.tilt').forEach(card => {
+  card.addEventListener('pointermove', event => { if (matchMedia('(prefers-reduced-motion: reduce)').matches || event.pointerType !== 'mouse') return; const box = card.getBoundingClientRect(); const x = (event.clientX - box.left) / box.width; const y = (event.clientY - box.top) / box.height; card.style.setProperty('--mx', `${x * 100}%`); card.style.setProperty('--my', `${y * 100}%`); card.style.transform = `perspective(900px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*5}deg) translateY(-3px)`; });
+  card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+});
