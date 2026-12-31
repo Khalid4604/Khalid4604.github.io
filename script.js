@@ -17,6 +17,7 @@ function setLanguage(lang) {
   langButton.innerHTML = lang === 'ar' ? 'English <span>↗</span>' : 'العربية <span>↗</span>';
   langButton.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
   localStorage.setItem('khalid-portfolio-lang', lang);
+  window.dispatchEvent(new CustomEvent('portfolio:language', { detail: { lang } }));
 }
 langButton.addEventListener('click', () => setLanguage(document.documentElement.lang === 'en' ? 'ar' : 'en'));
 const savedLang = localStorage.getItem('khalid-portfolio-lang');
@@ -36,3 +37,35 @@ document.querySelectorAll('.tilt').forEach(card => {
   card.addEventListener('pointermove', event => { if (matchMedia('(prefers-reduced-motion: reduce)').matches || event.pointerType !== 'mouse') return; const box = card.getBoundingClientRect(); const x = (event.clientX - box.left) / box.width; const y = (event.clientY - box.top) / box.height; card.style.setProperty('--mx', `${x * 100}%`); card.style.setProperty('--my', `${y * 100}%`); card.style.transform = `perspective(900px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*5}deg) translateY(-3px)`; });
   card.addEventListener('pointerleave', () => { card.style.transform = ''; });
 });
+
+// Lightweight ambient network: capped nodes, DPR-aware canvas, and full reduced-motion support.
+(() => {
+  const style = document.createElement('style');
+  style.textContent = `#ambient-network{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.48}.achievement-toast{position:fixed;z-index:50;inset-inline-end:24px;bottom:24px;width:min(340px,calc(100vw - 32px));padding:15px 18px;border:1px solid rgba(135,240,209,.35);border-radius:12px;background:rgba(12,19,29,.9);backdrop-filter:blur(18px);box-shadow:0 16px 60px #0008,0 0 32px #87f0d11b;color:#edf8f4;font:13px/1.55 var(--sans);opacity:0;transform:translateY(14px) scale(.98);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}.achievement-toast.show{opacity:1;transform:translateY(0) scale(1)}.achievement-toast .ach-kicker{display:block;font:9px var(--mono);letter-spacing:1px;text-transform:uppercase;color:#87f0d1;margin-bottom:5px}.achievement-toast strong{display:block;font-size:14px}.achievement-toast span:last-child{color:#aab7c6;font-size:11px}.achievement-icon{float:inline-end;font-size:22px;margin-inline-start:12px;color:#87f0d1}@media(prefers-reduced-motion:reduce){#ambient-network{display:none}.achievement-toast{transition:none}}`;
+  document.head.append(style);
+  const canvas = document.createElement('canvas'); canvas.id = 'ambient-network'; canvas.setAttribute('aria-hidden','true'); document.body.prepend(canvas);
+  const ctx = canvas.getContext('2d',{alpha:true}); if (!ctx) return;
+  let width=0,height=0,points=[],raf=0,pointer={x:-1000,y:-1000};
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){const dpr=Math.min(devicePixelRatio||1,1.5);width=innerWidth;height=innerHeight;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.min(72,Math.max(26,Math.floor(width*height/19000)));points=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.3+.5}));}
+  function draw(){ctx.clearRect(0,0,width,height);for(let i=0;i<points.length;i++){const p=points[i];if(!reduced){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>width)p.vx*=-1;if(p.y<0||p.y>height)p.vy*=-1;const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy);if(d<145&&d>0){p.x+=dx/d*.18;p.y+=dy/d*.18;}}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(135,240,209,.5)';ctx.fill();for(let j=i+1;j<points.length;j++){const q=points[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);if(d<105){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(117,181,221,${(1-d/105)*.105})`;ctx.lineWidth=.7;ctx.stroke();}}}if(!reduced)raf=requestAnimationFrame(draw);}
+  resize();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();draw();},{passive:true});addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;},{passive:true});addEventListener('pointerleave',()=>{pointer.x=-1000;pointer.y=-1000;});
+})();
+
+// Small local achievement system: unlocks are remembered in this browser only.
+(() => {
+  const lang=()=>document.documentElement.lang==='ar'?'ar':'en';
+  const earned=new Set(JSON.parse(localStorage.getItem('khalid-achievements')||'[]'));
+  const copy={
+    explorer:{en:['Explorer','You explored the portfolio.'],ar:['المستكشف','استكشفت أقسام الملف الشخصي.'],icon:'⌖'},
+    polyglot:{en:['Polyglot','You switched the site language.'],ar:['متعدد اللغات','بدّلت لغة الموقع.'],icon:'文'},
+    codeInspector:{en:['Code Inspector','You opened a project on GitHub.'],ar:['مستكشف الشيفرة','فتحت مشروعاً على GitHub.'],icon:'⌘'},
+    nightOwl:{en:['Night Owl','You found the little keyboard surprise.'],ar:['بومة الليل','عثرت على المفاجأة الصغيرة بلوحة المفاتيح.'],icon:'☾'}
+  };
+  const toast=document.createElement('div');toast.className='achievement-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.append(toast);let timer;
+  function unlock(key){if(earned.has(key)||!copy[key])return;earned.add(key);localStorage.setItem('khalid-achievements',JSON.stringify([...earned]));const item=copy[key],text=item[lang()];toast.dir=lang()==='ar'?'rtl':'ltr';toast.innerHTML=`<span class="achievement-icon">${item.icon}</span><span class="ach-kicker">${lang()==='ar'?'تم فتح إنجاز':'Achievement unlocked'}</span><strong>${text[0]}</strong><span>${text[1]}</span>`;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),3600);}
+  window.addEventListener('portfolio:language',()=>unlock('polyglot'));
+  const seen=new Set();if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!seen.has(e.target.id)){seen.add(e.target.id);if(seen.size>=2)unlock('explorer');}}),{threshold:.25});document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));}
+  document.querySelectorAll('a[href*="github.com"]').forEach(a=>a.addEventListener('click',()=>unlock('codeInspector')));
+  let sequence='';addEventListener('keydown',e=>{if(e.key.length===1){sequence=(sequence+e.key.toLowerCase()).slice(-4);if(sequence==='owl!')unlock('nightOwl');}});
+})();
